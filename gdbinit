@@ -12,7 +12,20 @@ set print sevenbit-strings off
 set python print-stack full
 
 python
-sys.path.insert(0, '/home/phil/bin')
+import posixpath
+import os
+import sys
+abs_path=''
+if posixpath.islink(__file__):
+    result = os.readlink(__file__)
+    combine_path = os.path.join(os.path.dirname(__file__), result)
+    normal_path = os.path.normpath(combine_path)
+    print("normal_path:", normal_path)
+    # print('final_dir:', os.path.dirname(normal_path))
+    abs_path = os.path.dirname(normal_path)
+else:
+    abs_path = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, abs_path)
 import offsets
 import pahole
 end
